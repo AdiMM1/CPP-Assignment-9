@@ -1,0 +1,9 @@
+# Build artifacts
+*.o
+demo
+test
+student_test
+_codeql_detected_source_root
+
+# VS Code settings
+.vscode/
