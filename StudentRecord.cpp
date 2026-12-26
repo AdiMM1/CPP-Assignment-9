@@ -17,7 +17,6 @@ StudentRecord createRecord(const std::string& name, int studentId, double grade)
     if (studentId <= 0) {
         throw std::invalid_argument("Student ID must be positive");
     }
-    // A positive range check also rejects NaN and infinities.
     const bool validGrade = grade >= minimumGrade && grade <= maximumGrade;
     if (!validGrade) {
         throw std::invalid_argument("Grade must be between 0 and 100");
@@ -66,8 +65,7 @@ StudentRecord bestStudent(const std::vector<StudentRecord>& records) {
         throw std::invalid_argument("Cannot find the best student in an empty list");
     }
     const auto best = std::max_element(
-        records.begin(), records.end(),
-        [](const StudentRecord& left, const StudentRecord& right) {
+        records.begin(), records.end(), [](const StudentRecord& left, const StudentRecord& right) {
             return getGrade(left) < getGrade(right);
         });
     return *best;
@@ -75,24 +73,21 @@ StudentRecord bestStudent(const std::vector<StudentRecord>& records) {
 
 std::vector<StudentRecord> sortByGrade(const std::vector<StudentRecord>& records) {
     auto sorted = records;
-    std::stable_sort(sorted.begin(), sorted.end(),
-                     [](const StudentRecord& left, const StudentRecord& right) {
-                         return getGrade(left) > getGrade(right);
-                     });
+    std::stable_sort(sorted.begin(), sorted.end(), [](const StudentRecord& left, const StudentRecord& right) {
+        return getGrade(left) > getGrade(right);
+    });
     return sorted;
 }
 
 std::vector<StudentRecord> sortByName(const std::vector<StudentRecord>& records) {
     auto sorted = records;
-    std::stable_sort(sorted.begin(), sorted.end(),
-                     [](const StudentRecord& left, const StudentRecord& right) {
-                         return std::get<0>(left) < std::get<0>(right);
-                     });
+    std::stable_sort(sorted.begin(), sorted.end(), [](const StudentRecord& left, const StudentRecord& right) {
+        return std::get<0>(left) < std::get<0>(right);
+    });
     return sorted;
 }
 
-std::vector<StudentRecord> filterByGrade(const std::vector<StudentRecord>& records,
-                                        double threshold) {
+std::vector<StudentRecord> filterByGrade(const std::vector<StudentRecord>& records, double threshold) {
     std::vector<StudentRecord> filtered;
     for (const auto& record : records) {
         if (getGrade(record) > threshold) {

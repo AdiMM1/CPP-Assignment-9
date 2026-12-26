@@ -51,8 +51,7 @@ namespace detail {
 
 template <typename T>
 long long checkedIntegralConversion(T value) {
-    if constexpr (std::numeric_limits<T>::digits >
-                  std::numeric_limits<long long>::digits) {
+    if constexpr (std::numeric_limits<T>::digits > std::numeric_limits<long long>::digits) {
         if (value > static_cast<T>(std::numeric_limits<long long>::max())) {
             throw std::overflow_error("Integral operand cannot fit in long long");
         }
@@ -69,13 +68,11 @@ long long checkedIntegralConversion(T value) {
 
 template <typename T, typename U>
 auto safeAdd(T left, U right)
-    -> std::conditional_t<std::is_integral_v<T> && std::is_integral_v<U>,
-                          long long, double> {
+    -> std::conditional_t<std::is_integral_v<T> && std::is_integral_v<U>, long long, double> {
     static_assert(isNumeric<T>() && isNumeric<U>(), "safeAdd requires numeric types");
     if constexpr (std::is_integral_v<T> && std::is_integral_v<U>) {
         const long long first = detail::checkedIntegralConversion(left);
         const long long second = detail::checkedIntegralConversion(right);
-        // Check before addition to avoid signed integer overflow.
         if ((second > 0 && first > std::numeric_limits<long long>::max() - second) ||
             (second < 0 && first < std::numeric_limits<long long>::min() - second)) {
             throw std::overflow_error("Integral sum cannot fit in long long");

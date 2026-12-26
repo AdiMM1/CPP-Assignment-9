@@ -29,7 +29,6 @@ const std::set<int>& CourseManager::getCourse(const std::string& courseName) con
 
 void CourseManager::addStudent(const StudentRecord& record) {
     const int studentId = getId(record);
-    // Validate also when the caller constructs a tuple directly.
     const auto validRecord = createRecord(getName(record), studentId, getGrade(record));
     if (!students_.emplace(studentId, validRecord).second) {
         throw std::invalid_argument("Student ID already exists");
@@ -65,7 +64,6 @@ void CourseManager::removeStudent(int studentId, const std::string& courseName) 
     if (enrolled.erase(studentId) == 0) {
         throw std::invalid_argument("Student is not enrolled");
     }
-    // Removing an enrollment also removes its course-specific grade.
     auto courseGrades = grades_.find(courseName);
     if (courseGrades != grades_.end()) {
         courseGrades->second.erase(studentId);
@@ -101,8 +99,7 @@ std::vector<int> CourseManager::studentsInBothCourses(
     const auto& first = getCourse(firstCourse);
     const auto& second = getCourse(secondCourse);
     std::vector<int> result;
-    std::set_intersection(first.begin(), first.end(), second.begin(), second.end(),
-                          std::back_inserter(result));
+    std::set_intersection(first.begin(), first.end(), second.begin(), second.end(), std::back_inserter(result));
     return result;
 }
 
@@ -111,8 +108,7 @@ std::vector<int> CourseManager::studentsInEitherCourse(
     const auto& first = getCourse(firstCourse);
     const auto& second = getCourse(secondCourse);
     std::vector<int> result;
-    std::set_union(first.begin(), first.end(), second.begin(), second.end(),
-                   std::back_inserter(result));
+    std::set_union(first.begin(), first.end(), second.begin(), second.end(), std::back_inserter(result));
     return result;
 }
 
@@ -120,7 +116,6 @@ void CourseManager::assignGrade(int studentId, const std::string& courseName, do
     if (!isEnrolled(studentId, courseName)) {
         throw std::invalid_argument("Student is not enrolled");
     }
-    // A positive range check also rejects NaN and infinities.
     const bool validGrade = grade >= minimumGrade && grade <= maximumGrade;
     if (!validGrade) {
         throw std::invalid_argument("Grade must be between 0 and 100");

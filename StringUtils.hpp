@@ -12,8 +12,7 @@ std::vector<std::string> split(const std::string& input, char delimiter);
 std::string join(const std::vector<std::string>& parts, const std::string& separator);
 bool startsWith(const std::string& input, const std::string& prefix);
 bool endsWith(const std::string& input, const std::string& suffix);
-std::string replaceAll(const std::string& input, const std::string& from,
-                       const std::string& replacement);
+std::string replaceAll(const std::string& input, const std::string& from, const std::string& replacement);
 int countChar(const std::string& input, char character);
 bool isPalindrome(const std::string& input);
 std::string reverseString(const std::string& input);

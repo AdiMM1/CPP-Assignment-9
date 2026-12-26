@@ -13,7 +13,6 @@ class CourseManager {
 private:
     std::map<int, StudentRecord> students_;
     std::map<std::string, std::set<int>> courses_;
-    // Each course has an independent map from student ID to assigned grade.
     std::map<std::string, std::map<int, double>> grades_;
 
     std::set<int>& getCourse(const std::string& courseName);
